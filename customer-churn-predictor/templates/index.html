@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body{
+            background-color: black;
+            width: 100%;
+            height: 100%;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;margin-bottom: 10px;">Customer Churn Prediction</h1>
+    <form action="/submit" method="post">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); ">
+            <div style="display: flex;flex-direction: column;">
+                <label for="gender"> Gender</label>
+                <input type="number" id="gender" name="gender" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="SeniorCitizen">SeniorCitizen</label>
+                <input type="number" id="SeniorCitizen" name="SeniorCitizen" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="Partner">Partner</label>
+                <input type="number" id="Partner" name="Partner" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="Dependents">Dependents</label>
+                <input type="number" id="Dependents" name="Dependents" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="tenure">Tenure</label>
+                <input type="number" id="tenure" name="tenure" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="PhoneService">PhoneService</label>
+                <input type="number" id="PhoneService" name="PhoneService" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="MultipleLines">MultipleLines</label>
+                <input type="number" id="MultipleLines" name="MultipleLines" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="InternetService">InternetService</label>
+                <input type="number" id="InternetService" name="InternetService" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="OnlineSecurity">OnlineSecurity</label>
+                <input type="number" id="OnlineSecurity" name="OnlineSecurity" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="OnlineBackup">OnlineBackup</label>
+                <input type="number" id="OnlineBackup" name="OnlineBackup" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="DeviceProtection">DeviceProtection</label>
+                <input type="number" id="DeviceProtection" name="DeviceProtection" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="TechSupport">TechSupport</label>
+                <input type="number" id="TechSupport" name="TechSupport" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="StreamingTV">StreamingTV</label>
+                <input type="number" id="StreamingTV" name="StreamingTV" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="StreamingMovies">StreamingMovies</label>
+                <input type="number" id="StreamingMovies" name="StreamingMovies" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="Contract">Contract</label>
+                <input type="number" id="Contract" name="Contract" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="PaperlessBilling">PaperlessBilling</label>
+                <input type="number" id="PaperlessBilling" name="PaperlessBilling" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="PaymentMethod">PaymentMethod</label>
+                <input type="number" id="PaymentMethod" name="PaymentMethod" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="MonthlyCharges">MonthlyCharges</label>
+                <input type="number" id="MonthlyCharges" name="MonthlyCharges" style="width: 80px;">
+            </div>
+            <div style="display: flex;flex-direction: column;">
+                <label for="TotalCharges">TotalCharges</label>
+                <input type="number" id="TotalCharges" name="TotalCharges" style="width: 80px;">
+            </div>
+        </div>
+        <button class="btn btn-danger" type="submit" style="width:140px;position: absolute;left: 50%;">Submit</button>
+    </form>
+    {% if prediction is not none %}
+        <h2>Prediction: {{ prediction }}</h2>
+        <a href="/" class="btn btn-light">Reset</a>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="root" style="padding-top: 50px; display: flex; align-items: center;flex-direction: column;">
+        <h1 style="text-align: center;">Hnadwritten Digit Classifiaction</h1>
+        <form action="/submit" method="post" enctype="multipart/form-data">
+            <div style="display: flex;flex-direction: column;">
+                <label for="image">Enter Your Digit</label>
+                <input type="file" name="image" id="image">
+                <button class="btn btn-danger" style="width: 70px; align-self: center;" type="submit">Submit</button>
+            </div>
+        </form>
+        {% if prediction is not none %}
+                <h2>Prediction: {{ prediction }}</h2>
+                <a href="/" class="btn btn-light">Reset</a>
+            {% endif %}
+            </div>
+</body>
+</html>
